@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="player">
+        <header class="player__header">
+            <div class="player__cover">
+                <img id="cover" alt="Album cover">
+            </div>
+            <div class="player__info">
+                <h1 id="title">Title</h1>
+                <p id="artist">Artist</p>
+            </div>
+        </header>
+
+        <section class="player__controls">
+            <div class="player__progress">
+                <span id="current-time">0:00</span>
+                <div class="progress-bar" id="progress-container" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-bar__filled" id="progress"></div>
+                </div>
+                <span id="duration">0:00</span>
+            </div>
+            <div class="player__buttons">
+                <button id="prev" class="btn" aria-label="Previous track">
+                    &#9198;
+                </button>
+                <button id="play" class="btn btn--primary" aria-label="Toggle play">
+                    &#9654;
+                </button>
+                <button id="next" class="btn" aria-label="Next track">
+                    &#9197;
+                </button>
+                <button id="autoplay" class="btn" aria-pressed="false" aria-label="Toggle autoplay">
+                    &#8635;
+                </button>
+            </div>
+            <div class="player__volume">
+                <label for="volume">Volume</label>
+                <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+            </div>
+        </section>
+
+        <section class="player__playlist">
+            <h2>Playlist</h2>
+            <ul id="playlist"></ul>
+        </section>
+    </main>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
